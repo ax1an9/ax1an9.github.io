@@ -1,0 +1,291 @@
+# Version of the configuration file
+version: 7.0.0
+# Icarus theme variant, can be "default", "cyberpunk" or "m3e" (Material 3 Expressive)
+variant: default
+# Color scheme of the default and m3e variants, can be "light", "dark" or "auto"
+appearance: auto
+# Path or URL to the website's logo
+# logo: /img/logo.svg
+# Path or URL to the logo shown in dark mode
+logo_dark: 
+# Page metadata configurations
+head:
+    # URL or path to the website's icon
+    favicon: /img/favicon.svg
+    # Web application manifests configuration
+    manifest:
+        name: Endless River Forever
+        short_name: ax1an9
+        start_url: https://ax1an9.github.io/
+        theme_color: 
+        background_color: 
+        display: standalone
+        icons:
+            -
+                src: ''
+                sizes: ''
+                type: 
+    # Open Graph metadata
+    open_graph:
+        title: 
+        type: 
+        url: 
+        image: 
+        site_name: 
+        author: 
+        description: 
+        twitter_card: 
+        twitter_id: 
+        twitter_site: 
+        google_plus: 
+        fb_admins: 
+        fb_app_id: 
+    # Structured data of the page
+    structured_data:
+        title: 
+        description: 
+        url: 
+        author: 
+        publisher: 
+        publisher_logo: 
+        image: 
+    # Additional HTML meta tags in an array (已修复此处缩进导致的 YAML 解析错误)
+    meta:
+        - ''
+    # URL or path to the website's RSS atom.xml
+    rss: 
+# Page top navigation bar configurations
+navbar:
+    # Whether the navigation bar stays at the top of the window when the page scrolls
+    sticky: true
+    # Navigation menu items
+    menu:
+        Home: /
+        Archives: /archives
+        Categories: /categories
+        Tags: /tags
+        About:
+            About Me: /about
+            Projects: /projects
+    # Links to be shown on the right of the navigation bar
+    links:
+        GitHub:
+            icon: fab fa-github
+            url: https://github.com/ax1an9
+# Page footer configurations
+footer:
+    # Copyright text
+    copyright: © 2026 ax1an9
+    # Links to be shown on the right of the footer section
+    links:
+        Creative Commons:
+            icon: fab fa-creative-commons
+            url: https://creativecommons.org/
+        Attribution 4.0 International:
+            icon: fab fa-creative-commons-by
+            url: https://creativecommons.org/licenses/by/4.0/
+        GitHub:
+            icon: fab fa-github
+            url: https://github.com/ax1an9
+# Article related configurations
+article:
+    # Code highlight settings
+    highlight:
+        theme: atom-one-light
+        dark_theme: atom-one-dark
+        clipboard: true
+        fold: unfolded
+        fold_preview: 0
+    # Whether to show estimated article reading time
+    readtime: true
+    # Whether to show updated time
+    update_time: true
+    # Notice shown at the top of outdated posts
+    outdated_notice:
+        enable: false
+        days: 365
+    # Article licensing block
+    licenses:
+        Creative Commons:
+            icon: fab fa-creative-commons
+            url: https://creativecommons.org/
+        Attribution:
+            icon: fab fa-creative-commons-by
+            url: https://creativecommons.org/licenses/by/4.0/
+        Noncommercial:
+            icon: fab fa-creative-commons-nc
+            url: https://creativecommons.org/licenses/by-nc/4.0/
+# Search plugin configurations
+search:
+    type: insight
+    index_pages: true
+# Comment plugin configurations
+comment:
+    type: disqus
+    shortname: ''
+# Donate plugin configurations
+donates:
+    -
+        type: afdian
+        url: ''
+    -
+        type: alipay
+        qrcode: ''
+    -
+        type: buymeacoffee
+        url: ''
+    -
+        type: patreon
+        url: ''
+    -
+        type: paypal
+        business: ''
+        currency_code: USD
+    -
+        type: wechat
+        qrcode: ''
+# Share plugin configurations
+share:
+    type: sharethis
+    install_url: ''
+# Sidebar configurations
+sidebar:
+    left:
+        sticky: false
+    right:
+        sticky: false
+# Sidebar widget configurations
+widgets:
+    # Profile widget configurations
+    -
+        position: left
+        type: profile
+        author: ax1an9
+        # author_title: self-evolving
+        # location:
+        # 如需自定义头像，将图片放入 source/img/ 并填写 /img/avatar.png
+        avatar: 
+        avatar_rounded: false
+        gravatar: 
+        follow_link: https://github.com/ax1an9
+        social_links:
+            GitHub:
+                icon: fab fa-github
+                url: https://github.com/ax1an9
+            RSS:
+                icon: fas fa-rss
+                url: /atom.xml
+    # Table of contents widget configurations
+    -
+        position: left
+        type: toc
+        index: true
+        collapsed: true
+        depth: 3
+    # Recommendation links widget configurations
+    -
+        position: left
+        type: links
+        links:
+            GitHub: https://github.com/ax1an9
+    # Categories widget configurations
+    -
+        position: left
+        type: categories
+        amount: 
+        order_by: 
+        order: 
+        depth: 
+        show_current: 
+        show_count: true
+    # Recent posts widget configurations
+    -
+        position: left
+        type: recent_posts
+        limit: 5
+    # Archives widget configurations
+    -
+        position: left
+        type: archives
+        amount: 
+        group_by: 
+        order: 
+        format: 
+        show_count: true
+    # Tags widget configurations
+    -
+        position: left
+        type: tags
+        order_by: name
+        amount: 
+        show_count: true
+    # Responsive GitHub contribution calendar
+    -
+        position: left
+        type: github_calendar
+        username: 
+        title: 
+        color: 
+    # # Google AdSense unit configurations
+    # -
+    #     position: left
+    #     type: adsense
+    #     client_id: ''
+    #     slot_id: ''
+    # # Follow.it email subscription widget configurations
+    # -
+    #     position: left
+    #     type: followit
+    #     description: 
+    #     action_url: ''
+    #     verification_code: ''
+# Plugin configurations
+plugins:
+    animejs: true
+    back_to_top: true
+    baidu_analytics:
+        tracking_id: 
+    bing_webmaster:
+        tracking_id: 
+    busuanzi: false
+    cnzz:
+        id: 
+        web_id: 
+    cookie_consent:
+        type: info
+        theme: edgeless
+        static: false
+        position: bottom-left
+        policyLink: https://www.cookiesandyou.com/
+    gallery: true
+    google_analytics:
+        tracking_id: 
+    hotjar:
+        site_id: 
+    # 已开启 KaTeX 以支持算法/数学公式渲染
+    # katex: true
+    mathjax: true
+    matomo:
+        url: 
+        site_id: 
+        disable_cookies: false
+    outdated_browser: false
+    pjax: true
+    prefetch: false
+    progressbar: true
+    statcounter:
+        project: 
+        security: 
+    twitter_conversion_tracking:
+        pixel_id: 
+    umami:
+        website_id: 
+        script_url: https://cloud.umami.is/script.js
+        domains: 
+    waline_pageview: false
+# CDN provider settings
+providers:
+    cdn: jsdelivr
+    cdn_overrides: {}
+    fontcdn: google
+    iconcdn: fontawesome
