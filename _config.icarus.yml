@@ -119,35 +119,8 @@ article:
 search:
     type: insight
     index_pages: true
-# Comment plugin configurations
-comment:
-    type: disqus
-    shortname: ''
 # Donate plugin configurations
-donates:
-    -
-        type: afdian
-        url: ''
-    -
-        type: alipay
-        qrcode: ''
-    -
-        type: buymeacoffee
-        url: ''
-    -
-        type: patreon
-        url: ''
-    -
-        type: paypal
-        business: ''
-        currency_code: USD
-    -
-        type: wechat
-        qrcode: ''
-# Share plugin configurations
-share:
-    type: sharethis
-    install_url: ''
+donates: []
 # Sidebar configurations
 sidebar:
     left:

@@ -1,0 +1,18 @@
+# ax1an9's world
+
+> ax1an9's personal technical blog, written mainly in Chinese.
+
+Topics include algorithms, computer science fundamentals, concurrency, and backend engineering.
+
+## Pages
+
+- [Home](https://ax1an9.github.io/)
+- [Archives](https://ax1an9.github.io/archives/)
+- [Categories](https://ax1an9.github.io/categories/)
+- [Tags](https://ax1an9.github.io/tags/)
+- [About](https://ax1an9.github.io/about/)
+
+## Source
+
+- [Blog repository](https://github.com/ax1an9/ax1an9.github.io)
+- [Posts in Markdown](https://github.com/ax1an9/ax1an9.github.io/tree/main/source/_posts)
