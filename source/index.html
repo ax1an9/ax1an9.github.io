@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ax1an9's world — self-evolving</title>
+  <meta name="description" content="个人技术知识库：经典算法与问题模型、计算机基础原理、并发与后端工程实践。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ax1an9's world — self-evolving" />
+  <meta property="og:description" content="个人技术知识库：经典算法与问题模型、计算机基础原理、并发与后端工程实践。" />
+  <meta property="og:url" content="https://ax1an9.github.io/" />
+  <meta property="og:image" content="https://ax1an9.github.io/home/hero.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ax1an9's world — self-evolving" />
+  <meta name="twitter:description" content="个人技术知识库：经典算法与问题模型、计算机基础原理、并发与后端工程实践。" />
+  <meta name="twitter:image" content="https://ax1an9.github.io/home/hero.png" />
+  <meta name="theme-color" content="#060a12" id="themeColorMeta" />
+  <link rel="icon" type="image/svg+xml" href="/home/favicon.svg" />
+  <link rel="shortcut icon" href="/home/favicon.svg" />
+  <script>
+    (function () {
+      var saved = null;
+      var savedHero = null;
+      try {
+        saved = localStorage.getItem('icarus:appearance');
+        savedHero = localStorage.getItem('home:hero');
+      } catch (e) {}
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = (saved === 'light' || saved === 'dark') ? saved : (prefersDark ? 'dark' : 'light');
+      var hero = (savedHero === 'prism' || savedHero === 'scenic') ? savedHero : 'scenic';
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.setAttribute('data-hero', hero);
+      document.documentElement.style.colorScheme = theme;
+      var meta = document.getElementById('themeColorMeta');
+      if (meta) meta.setAttribute('content', theme === 'dark' ? '#060a12' : '#f8fafc');
+    })();
+  </script>
+  <link rel="preload" as="image" href="/home/hero.webp" type="image/webp" fetchpriority="high" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/home/style.css" />
+</head>
+<body>
+  <!-- Full-viewport cinematic hero -->
+  <header class="hero" id="top">
+    <div class="hero-media" aria-hidden="true">
+      <!-- Version 1: Scenic photorealistic hero -->
+      <div class="hero-scenic">
+        <picture>
+          <source srcset="/home/hero.webp" type="image/webp" />
+          <img
+            src="/home/hero.png"
+            alt=""
+            class="hero-img"
+            id="heroImg"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </picture>
+        <div class="hero-scrim-top"></div>
+        <div class="hero-scrim-bottom"></div>
+      </div>
+
+      <!-- Version 2: Interactive optical prism canvas (Snell dispersion + crystal facets + sparkles) -->
+      <div class="hero-prism-stage" id="prismStage">
+        <div class="prism-grid-bg"></div>
+        <canvas class="prism-canvas" id="prismCanvas"></canvas>
+        <div class="prism-scrim-bottom"></div>
+      </div>
+    </div>
+
+    <nav class="topbar" aria-label="Primary navigation">
+      <a href="/" class="brand">
+        <span class="prism-dot" aria-hidden="true"></span>
+        <span>ax1an9</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="/blog/">Blog</a>
+        <a href="/archives/">Archives</a>
+        <a href="/categories/">Categories</a>
+        <a href="/about/">About</a>
+        <a href="https://github.com/ax1an9" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <button type="button" class="cmd-trigger" id="cmdTrigger" aria-label="Open command menu">
+          <svg class="cmd-trigger-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <span class="cmd-trigger-label">Search</span>
+          <kbd id="cmdKbd">⌘K</kbd>
+        </button>
+        <button
+          type="button"
+          class="hero-toggle"
+          id="heroToggle"
+          aria-label="切换首页视觉（写实云海 / 交互棱镜）"
+          title="切换首页视觉（写实云海 / 交互棱镜）"
+        >
+          <svg class="icon-prism" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 3 21 19 3 19"></polygon>
+            <line x1="12" y1="3" x2="10.5" y2="19" opacity="0.55"></line>
+          </svg>
+          <svg class="icon-scenic" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
+            <path d="m3 16 5.5-5.5 4.5 4.5 3-3 5 4.5"></path>
+            <circle cx="16.5" cy="8.5" r="1.3"></circle>
+          </svg>
+        </button>
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="切换日间/夜间模式"
+          title="切换日间/夜间模式"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow reveal" style="--delay: 40ms">
+          <span class="eyebrow-bar" aria-hidden="true"></span>
+          The endless river, forever and ever...
+        </p>
+        <h1 class="hero-title reveal" style="--delay: 110ms">
+          ax1an9’s world
+        </h1>
+        <p class="hero-lead reveal" style="--delay: 180ms">
+           — 个人技术知识库，记录经典算法模型、计算机底层原理与后端工程实践。
+        </p>
+
+        <div class="hero-actions reveal" style="--delay: 250ms">
+          <a href="/blog/" class="btn-primary">
+            <span>进入博客</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="/archives/" class="btn-ghost">浏览归档</a>
+          <button type="button" class="btn-ghost btn-kbd" id="heroCmdBtn">
+            <span>快速检索</span>
+            <kbd>/</kbd>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Above-the-fold editorial grid: Writing + Focus columns side by side -->
+  <main class="container">
+    <div class="content-grid">
+      <section class="section" id="writing" aria-labelledby="writing-heading">
+        <div class="section-head">
+          <div class="section-title-group">
+            <h2 id="writing-heading">Writing</h2>
+            <span class="meta-pill" id="postCount">—</span>
+          </div>
+          <a href="/blog/" class="section-link">
+            <span>All posts</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="post-list-wrap" id="postListWrap">
+          <div class="hover-pill" id="hoverPill" aria-hidden="true"></div>
+          <ul class="post-list" id="postList" role="list">
+            <li class="post-skeleton">Loading notes…</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="focus" aria-labelledby="focus-heading">
+        <div class="section-head">
+          <div class="section-title-group">
+            <h2 id="focus-heading">专栏</h2>
+            <span class="meta-pill">Focus</span>
+          </div>
+          <a href="/categories/" class="section-link">
+            <span>Categories</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="focus-grid" id="focusGrid">
+          <a href="/categories/Classic-Algorithm/" class="focus-card">
+            <div class="focus-card-head">
+              <span class="card-index">01</span>
+              <h3>Algorithms &amp; Models</h3>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
+            <p>经典算法、问题抽象与关键推导，结合数据范围界定复杂度与边界条件。</p>
+          </a>
+          <a href="/categories/Java/" class="focus-card">
+            <div class="focus-card-head">
+              <span class="card-index">02</span>
+              <h3>CS Fundamentals</h3>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
+            <p>JVM、垃圾回收、内存与系统底层机制，用源码与实验验证技术结论。</p>
+          </a>
+          <a href="/blog/" class="focus-card">
+            <div class="focus-card-head">
+              <span class="card-index">03</span>
+              <h3>Concurrency &amp; Backend</h3>
+              <span class="card-arrow" aria-hidden="true">↗</span>
+            </div>
+            <p>并发场景与后端工程实践，克制冗余，沉淀可复用、可快速复盘的笔记。</p>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-spectrum" aria-hidden="true"></div>
+      <div class="footer-row">
+        <p class="footer-copy">© 2026 ax1an9 · <span class="muted">self-evolving</span></p>
+        <div class="footer-links">
+          <a href="/blog/">Blog</a>
+          <a href="/archives/">Archives</a>
+          <a href="/tags/">Tags</a>
+          <a href="/about/">About</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="https://github.com/ax1an9" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Minimalist Command Palette (Cmd+K / Ctrl+K / /) -->
+  <div class="cmd-backdrop" id="cmdBackdrop" hidden>
+    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="cmd-input-wrap">
+        <span class="cmd-icon" aria-hidden="true">⌕</span>
+        <input
+          type="text"
+          id="cmdInput"
+          class="cmd-input"
+          placeholder="搜索文章或跳转到页面…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button type="button" class="cmd-close" id="cmdClose" aria-label="关闭搜索">
+          <kbd class="cmd-esc">ESC</kbd>
+          <span class="cmd-close-text">关闭</span>
+        </button>
+      </div>
+      <ul class="cmd-results" id="cmdResults" role="listbox"></ul>
+      <div class="cmd-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>↵</kbd> 打开</span>
+        <span><kbd>ESC</kbd> 关闭</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/home/app.js" defer></script>
+</body>
+</html>

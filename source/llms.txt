@@ -7,6 +7,7 @@ Topics include algorithms, computer science fundamentals, concurrency, and backe
 ## Pages
 
 - [Home](https://ax1an9.github.io/)
+- [Blog](https://ax1an9.github.io/blog/)
 - [Archives](https://ax1an9.github.io/archives/)
 - [Categories](https://ax1an9.github.io/categories/)
 - [Tags](https://ax1an9.github.io/tags/)

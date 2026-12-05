@@ -11,7 +11,7 @@ logo_dark:
 # Page metadata configurations
 head:
     # URL or path to the website's icon
-    favicon: /img/favicon.svg
+    favicon: /home/favicon.svg
     # Web application manifests configuration
     manifest:
         name: Endless River Forever
@@ -61,6 +61,7 @@ navbar:
     # Navigation menu items
     menu:
         Home: /
+        Blog: /blog
         Archives: /archives
         Categories: /categories
         Tags: /tags
