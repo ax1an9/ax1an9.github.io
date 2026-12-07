@@ -127,15 +127,14 @@
 
     <div class="hero-inner">
       <div class="hero-copy">
-        <p class="eyebrow reveal" style="--delay: 40ms">
-          <span class="eyebrow-bar" aria-hidden="true"></span>
+        <p class="hero-quote reveal" style="--delay: 40ms">
           The endless river, forever and ever...
         </p>
         <h1 class="hero-title reveal" style="--delay: 110ms">
           ax1an9’s world
         </h1>
         <p class="hero-lead reveal" style="--delay: 180ms">
-           — 个人技术知识库，记录经典算法模型、计算机底层原理与后端工程实践。
+          个人技术知识库，记录经典算法模型、计算机底层原理与后端工程实践。
         </p>
 
         <div class="hero-actions reveal" style="--delay: 250ms">
@@ -143,11 +142,6 @@
             <span>进入博客</span>
             <span class="arrow" aria-hidden="true">→</span>
           </a>
-          <a href="/archives/" class="btn-ghost">浏览归档</a>
-          <button type="button" class="btn-ghost btn-kbd" id="heroCmdBtn">
-            <span>快速检索</span>
-            <kbd>/</kbd>
-          </button>
         </div>
       </div>
     </div>
@@ -159,11 +153,11 @@
       <section class="section" id="writing" aria-labelledby="writing-heading">
         <div class="section-head">
           <div class="section-title-group">
-            <h2 id="writing-heading">Writing</h2>
-            <span class="meta-pill" id="postCount">—</span>
+            <h2 id="writing-heading">最近文章</h2>
+            <span class="meta-count" id="postCount"></span>
           </div>
           <a href="/blog/" class="section-link">
-            <span>All posts</span>
+            <span>全部文章</span>
             <span class="arrow" aria-hidden="true">↗</span>
           </a>
         </div>
@@ -171,7 +165,7 @@
         <div class="post-list-wrap" id="postListWrap">
           <div class="hover-pill" id="hoverPill" aria-hidden="true"></div>
           <ul class="post-list" id="postList" role="list">
-            <li class="post-skeleton">Loading notes…</li>
+            <li class="post-skeleton">加载中…</li>
           </ul>
         </div>
       </section>
@@ -180,38 +174,34 @@
         <div class="section-head">
           <div class="section-title-group">
             <h2 id="focus-heading">专栏</h2>
-            <span class="meta-pill">Focus</span>
           </div>
           <a href="/categories/" class="section-link">
-            <span>Categories</span>
+            <span>全部分类</span>
             <span class="arrow" aria-hidden="true">↗</span>
           </a>
         </div>
 
-        <div class="focus-grid" id="focusGrid">
-          <a href="/categories/Classic-Algorithm/" class="focus-card">
-            <div class="focus-card-head">
-              <span class="card-index">01</span>
-              <h3>Algorithms &amp; Models</h3>
+        <div class="focus-list" id="focusGrid">
+          <a href="/categories/Classic-Algorithm/" class="focus-item">
+            <div class="focus-item-head">
+              <h3>算法与问题模型</h3>
               <span class="card-arrow" aria-hidden="true">↗</span>
             </div>
             <p>经典算法、问题抽象与关键推导，结合数据范围界定复杂度与边界条件。</p>
           </a>
-          <a href="/categories/Java/" class="focus-card">
-            <div class="focus-card-head">
-              <span class="card-index">02</span>
-              <h3>CS Fundamentals</h3>
+          <a href="/categories/Java/" class="focus-item">
+            <div class="focus-item-head">
+              <h3>计算机基础与 JVM</h3>
               <span class="card-arrow" aria-hidden="true">↗</span>
             </div>
             <p>JVM、垃圾回收、内存与系统底层机制，用源码与实验验证技术结论。</p>
           </a>
-          <a href="/blog/" class="focus-card">
-            <div class="focus-card-head">
-              <span class="card-index">03</span>
-              <h3>Concurrency &amp; Backend</h3>
+          <a href="/blog/" class="focus-item">
+            <div class="focus-item-head">
+              <h3>并发与后端工程</h3>
               <span class="card-arrow" aria-hidden="true">↗</span>
             </div>
-            <p>并发场景与后端工程实践，克制冗余，沉淀可复用、可快速复盘的笔记。</p>
+            <p>线程模型、锁与同步机制，以及后端服务在并发场景下的工程实践。</p>
           </a>
         </div>
       </section>

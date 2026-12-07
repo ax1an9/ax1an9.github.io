@@ -45,29 +45,6 @@
     }
 
     return {
-      // Soft tactile switch click for dark/light theme
-      themeSwitch(toDark) {
-        tone({
-          fromFreq: toDark ? 480 : 320,
-          toFreq: toDark ? 210 : 580,
-          duration: 0.045,
-          gainPeak: 0.038,
-          type: 'triangle'
-        });
-      },
-      // Airy harmonic fifth for Scenic <-> Prism toggle
-      heroSwitch(toPrism) {
-        const base = toPrism ? 523.25 : 440;
-        tone({ fromFreq: base, toFreq: base, duration: 0.09, gainPeak: 0.026, type: 'sine' });
-        tone({
-          fromFreq: base * 1.5,
-          toFreq: base * 1.5,
-          duration: 0.12,
-          gainPeak: 0.02,
-          type: 'sine',
-          delay: 0.035
-        });
-      },
       // Crystalline glass chime mapped to optical beam angle on prism click
       prismChime(angleNorm) {
         const clamped = Math.max(-1, Math.min(1, angleNorm || 0));
@@ -114,7 +91,6 @@
   function toggleTheme() {
     const next = getCurrentTheme() === 'dark' ? 'light' : 'dark';
     applyTheme(next, true);
-    soundFX.themeSwitch(next === 'dark');
   }
 
   if (themeToggle) {
@@ -702,7 +678,6 @@
   function toggleHero() {
     const next = getCurrentHero() === 'prism' ? 'scenic' : 'prism';
     applyHero(next, true);
-    soundFX.heroSwitch(next === 'prism');
   }
 
   if (heroToggle) {
@@ -734,48 +709,7 @@
     });
   }
 
-  // ---------- 1. Subtle GPU Hero Parallax & Scroll Cue Fade ----------
-  const heroImg = document.getElementById('heroImg');
-  const scrollCue = document.getElementById('scrollCue');
-
-  if (!prefersReducedMotion && heroImg) {
-    let ticking = false;
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(() => {
-        const y = window.scrollY;
-        const vh = window.innerHeight || 900;
-        if (y <= vh * 1.1) {
-          const offset = Math.min(y * 0.14, 120);
-          const scale = 1.02 + Math.min(y / vh, 1) * 0.03;
-          heroImg.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
-        }
-        if (scrollCue) {
-          const alpha = Math.max(0, 1 - y / 140);
-          scrollCue.style.opacity = alpha.toFixed(2);
-          scrollCue.style.pointerEvents = alpha < 0.05 ? 'none' : 'auto';
-        }
-        ticking = false;
-      });
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }
-
-  // ---------- 2. Pointer Prism Glow on Focus Cards (mouse/trackpad only) ----------
-  if (hasFinePointer) {
-    const focusCards = document.querySelectorAll('.focus-card');
-    focusCards.forEach((card) => {
-      card.addEventListener('pointermove', (e) => {
-        if (e.pointerType !== 'mouse') return;
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${(e.clientX - rect.left).toFixed(1)}px`);
-        card.style.setProperty('--my', `${(e.clientY - rect.top).toFixed(1)}px`);
-      });
-    });
-  }
-
-  // ---------- 3. Load Posts & Rauno-style Sliding Hover Pill ----------
+  // ---------- 1. Load Posts & Sliding Hover Pill ----------
   const postList = document.getElementById('postList');
   const postListWrap = document.getElementById('postListWrap');
   const hoverPill = document.getElementById('hoverPill');
@@ -849,13 +783,12 @@
       allPosts = Array.isArray(data.posts) ? data.posts : [];
 
       if (postCount) {
-        const n = allPosts.length;
-        postCount.textContent = `${String(n).padStart(2, '0')} notes`;
+        postCount.textContent = `${allPosts.length} 篇`;
       }
 
       if (!postList) return;
       if (allPosts.length === 0) {
-        postList.innerHTML = '<li class="post-skeleton">No posts yet.</li>';
+        postList.innerHTML = '<li class="post-skeleton">暂无文章</li>';
         return;
       }
 
@@ -898,7 +831,6 @@
   const cmdInput = document.getElementById('cmdInput');
   const cmdResults = document.getElementById('cmdResults');
   const cmdTrigger = document.getElementById('cmdTrigger');
-  const heroCmdBtn = document.getElementById('heroCmdBtn');
   const cmdClose = document.getElementById('cmdClose');
 
   let cmdOpen = false;
@@ -993,7 +925,6 @@
   }
 
   if (cmdTrigger) cmdTrigger.addEventListener('click', openCmd);
-  if (heroCmdBtn) heroCmdBtn.addEventListener('click', openCmd);
   if (cmdClose) cmdClose.addEventListener('click', closeCmd);
 
   if (cmdBackdrop) {
